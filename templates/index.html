@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ZooParc de Paris</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename = 'style.css') }}">
+        <script src="{{ url_for('static', filename = 'script.js') }}" defer></script>
+        <link rel="icon" type="image/png" href="static/logo.png">
+    </head> 
+    <body>
+        <div class="header_main">
+            <div class="nav_container">
+                <img class="logo" src="{{ url_for('static', filename = 'logo.png') }}" alt="Logo ZOO">
+                <button class="burger_menu" aria-label="Ouvrir le menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav class="navigation_header">
+                    <ul class="nav_items">
+                        <li><a href="accueil">Accueil</a></li>
+                        <li><a href="{{ url_for('espece') }}">Les animaux</a></li>
+                        <li><a href="activites">Les activités</a></li>
+                        <li><a id="identification" href="identification">S'identifier</a></li>
+                    </ul>
+                    
+                </nav>
+            </div>
+        </div>
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+        <footer>
+        <div class="footer">
+            <img src="{{ url_for('static', filename = 'logo.png') }}" alt="Logo">
+            <p>
+                ZooParc de Paris
+                <br>
+                Rue Mademoiselle
+                <br>
+                75013 Paris
+                <br>
+                <br>
+                Ouvert toute l’année
+                <br>
+                7J/7 à partir de 9h00 à 18h00
+                <br>
+                Y compris les jours fériés
+            </p>
+
+        </div>
+    </footer>
+
+    </body>
+</html>

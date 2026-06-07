@@ -1,0 +1,624 @@
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f0f7e0;
+    color: #074041;
+}
+
+/* ---------- Header + sidebar ---------- */
+
+.header {
+    display: flex;
+    align-items: stretch;
+    background-color: #074041;
+    color: #ffffff;
+    padding: 10px 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.titre_page h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.burger_menu {
+    margin-left: auto;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 22px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.burger_menu span {
+    display: block;
+    height: 3px;
+    background-color: #ffffff;
+    border-radius: 3px;
+}
+
+/* sidebar horizontale (desktop) */
+.sidebar {
+    margin-left: 40px;
+}
+
+.sidebar ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar li {
+    margin: 0;
+}
+
+.sidebar a {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 16px;
+    color: #ffffff;
+    background-color: rgba(255,255,255,0.05);
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.sidebar a:hover {
+    background-color: #a8d327;
+    color: #074041;
+    transform: translateY(-1px);
+}
+
+/* ---------- Section profil ---------- */
+
+.profil {
+    margin: 20px auto;
+    padding: 20px 25px;
+    max-width: 800px;
+}
+
+.presentation_profil {
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 20px 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    border-left: 6px solid #a8d327;
+}
+
+.presentation_profil h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 26px;
+    color: #074041;
+}
+
+.presentation_profil p {
+    margin: 6px 0;
+    font-size: 18px;
+    color: #074041;
+}
+
+.presentation_profil p strong {
+    color: #0b2525;
+}
+
+.presentation_profil ul {
+    margin: 5px 0 0 20px;
+    padding-left: 15px;
+    list-style: disc;
+}
+
+.presentation_profil li {
+    font-size: 17px;
+    color: #074041;
+    margin-bottom: 3px;
+}
+
+.profil-actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-logout {
+    padding: 10px 14px;
+    border-radius: 20px;
+    background-color: #a8d327;
+    color: #074041;
+    text-decoration: none;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    margin-top: 30px;
+}
+
+.btn-logout:hover {
+    background-color: #c4ec4a;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* ---------- Tables génériques ---------- */
+
+.table_activites {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background-color: #f5ffe0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(7,14,14,0.25);
+}
+
+.table_activites th,
+.table_activites td {
+    padding: 10px 12px;
+    text-align: center;
+    border-bottom: 1px solid #d0e2a5;
+}
+
+.table_activites thead {
+    background-color: #a8d327;
+    color: #074041;
+    font-size: 16px;
+}
+
+.table_activites tbody tr:nth-child(even) {
+    background-color: #edf7cf;
+}
+
+.table_activites tbody tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+.table_activites tbody tr:hover {
+    background-color: #dbeea7;
+    transition: background-color 0.2s ease;
+}
+
+.table_activites td:nth-child(1) {
+    font-weight: bold;
+    color: #074041;
+}
+
+.table_activites td:nth-child(4),
+.table_activites td:nth-child(5) {
+    font-weight: 600;
+}
+
+/* ---------- Emploi du temps ---------- */
+
+.edt {
+    margin: 20px auto;
+    padding: 20px 25px;
+    max-width: 1000px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+.edt h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 26px;
+    color: #074041;
+    border-left: 6px solid #a8d327;
+    padding-left: 10px;
+}
+
+.edt p {
+    font-size: 18px;
+    color: #074041;
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* ---------- Espèces gérées ---------- */
+
+.especes_gerees {
+    margin: 20px auto;
+    padding: 20px 25px;
+    max-width: 1000px;
+}
+
+.especes_gerees h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 26px;
+    color: #074041;
+    border-left: 6px solid #a8d327;
+    padding-left: 10px;
+}
+
+.liste_especes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 18px;
+}
+
+.carte_espece {
+    background-color: #ffffff;
+    border-radius: 14px;
+    padding: 15px 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    border-top: 5px solid #a8d327;
+}
+
+.carte_espece h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 22px;
+    color: #074041;
+}
+
+.carte_espece p {
+    margin: 4px 0;
+    font-size: 16px;
+    color: #074041;
+}
+
+.carte_espece p strong {
+    color: #0b2525;
+}
+
+.actions_espece {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.actions_espece button {
+    border: none;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    background-color: #a8d327;
+    color: #074041;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.actions_espece button:hover {
+    background-color: #c4ec4a;
+    transform: translateY(-1px);
+}
+
+/* blocs internes aux cartes espèces */
+.bloc-edt-espece,
+.bloc-animaux-espece {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background-color: #f5ffe0;
+    border-radius: 10px;
+    border: 1px solid #d0e2a5;
+}
+
+.bloc-edt-espece .table_activites,
+.bloc-animaux-espece .table_activites {
+    margin-top: 5px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.12);
+    font-size: 14px;
+}
+
+/* ---------- Bouton modifier / formulaires internes ---------- */
+
+.modifier {
+    display: flex;
+    flex-direction: row-reverse;
+    margin-top: 20px;
+}
+
+.btn-edit-animal,
+.btn-edit-edit {
+    padding: 10px 14px;
+    border-radius: 20px;
+    background-color: #a8d327;
+    color: #074041;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-edit-animal:hover,
+.btn-edit-edit:hover {
+    background-color: #c4ec4a;
+    transform: translateY(-1px);
+}
+
+.form-update-animal {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #d0e2a5;
+}
+
+.form-update-animal h4 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: #074041;
+}
+
+.form-ligne {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 8px;
+}
+
+.form-ligne label {
+    font-size: 14px;
+    color: #074041;
+    margin-bottom: 2px;
+}
+
+.form-ligne input,
+.form-ligne select {
+    padding: 4px 6px;
+    border-radius: 6px;
+    border: 1px solid #c0d4a0;
+    font-size: 14px;
+    background-color: #ffffff;
+    color: #074041;
+}
+
+.form-actions {
+    margin-top: 8px;
+    text-align: right;
+}
+
+.btn-save-animal,
+.btn-save-fiche {
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: none;
+    background-color: #a8d327;
+    color: #074041;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-save-animal:hover,
+.btn-save-fiche:hover {
+    background-color: #c4ec4a;
+    transform: translateY(-1px);
+}
+
+/* ---------- Bloc gestion / stock / employés ---------- */
+
+.stock,
+.gest_employes,
+.statistiques {
+    margin: 20px auto;
+    padding: 20px 25px;
+    max-width: 1100px;
+}
+
+.stock h2,
+.gest_employes h2,
+.statistiques h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 26px;
+    color: #074041;
+    border-left: 6px solid #a8d327;
+    padding-left: 10px;
+}
+
+.carte_gestion {
+    background-color: #ffffff;
+    border-radius: 14px;
+    padding: 15px 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    border-top: 5px solid #a8d327;
+    margin-bottom: 18px;
+}
+
+.carte_gestion h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 20px;
+    color: #074041;
+}
+
+.carte_gestion .form-ligne {
+    margin-bottom: 10px;
+}
+
+/* ---------- Boutons génériques ---------- */
+
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-primary {
+    background-color: #a8d327;
+    color: #074041;
+}
+
+.btn-secondary {
+    background-color: #ffffff;
+    color: #074041;
+    border: 1px solid #a8d327;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+    background-color: #c4ec4a;
+    transform: translateY(-1px);
+}
+
+/* ---------- Statistiques : sections + onglets ---------- */
+
+.stat-section {
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    margin-bottom: 20px;
+}
+
+.stat-section h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.stat-section h3 {
+    margin-top: 15px;
+    margin-bottom: 8px;
+    font-size: 18px;
+    color: #074041;
+}
+
+.onglets {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    border-radius: 999px;
+    padding: 4px;
+    background-color: #e7f3c2;
+}
+
+.onglet-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    background-color: transparent;
+    color: #074041;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+.onglet-btn.active {
+    background-color: #a8d327;
+    color: #074041;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+}
+
+.onglet-btn:hover {
+    background-color: #c4ec4a;
+    transform: translateY(-1px);
+}
+
+.onglet-content {
+    margin-top: 12px;
+}
+
+
+.stock p,
+.gest_employes p,
+.statistiques p {
+    font-size: 15px;
+    color: #074041;
+}
+
+
+@media (max-width: 768px) {
+    .header {
+        align-items: center;
+    }
+
+    .titre_page h1 {
+        font-size: 22px;
+    }
+
+    .burger_menu {
+        display: flex;           
+        margin-left: auto;
+    }
+
+    .sidebar {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .sidebar ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin-top: 10px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.25s ease;
+        background-color: #063233;
+        border-radius: 0 0 10px 10px;
+    }
+
+    .sidebar.active ul {
+        max-height: 300px;      
+    }
+
+    .sidebar li {
+        border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .sidebar a {
+        display: block;
+        padding: 10px 18px;
+        border-radius: 0;
+        width: 100%;
+    }
+
+    .profil,
+    .edt,
+    .especes_gerees,
+    .stock,
+    .gest_employes,
+    .statistiques {
+        padding: 15px;
+        margin: 15px auto;
+    }
+
+    .table_activites th,
+    .table_activites td {
+        padding: 6px 4px;
+        font-size: 13px;
+    }
+
+    .liste_especes {
+        grid-template-columns: 1fr; /* cartes 1 colonne en mobile */
+    }
+
+    .onglets {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .onglet-btn {
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+}
+
+
+
+

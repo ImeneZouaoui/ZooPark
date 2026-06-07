@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{{ espece.nomE }} - ZooParc</title>
+        <link rel="stylesheet" href="/static/animauxcss.css">
+        <link rel="icon" type="image/png" href="static/logo.png">
+        <script src="{{ url_for('static', filename = 'script.js') }}" defer></script>
+        <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=4eqENhRCvBnnn2K1Sp7XbtFUwsm5HHXi-AyLEhAm_gWlXgY59W-_hGbIDQ56GA8rf-dt6qyTNP-uTrtNhNp7w-ZsZT5b71Nd9V2CZnzrodyeo0S0cAFe_D6zvWRHrJspt8JzsKVKiv9gAZtIS3SoJQh5VYPAS2n05HEAO6rJtwv2QJPh8rM6TyZSPzj6-XRXMiSYfKrA3lttEd4tYr9IFg" charset="UTF-8"></script><script src="/static/script.js" defer></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <!--ce fichier c'est pour les emojis : )-->
+    </head>
+    <body>
+        <div class="header_main">
+            <div class="nav_container">
+                <img class="logo" src="{{ url_for('static', filename = 'logo.png') }}" alt="Logo ZOO">
+                <button class="burger_menu" aria-label="Ouvrir le menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav class="navigation_header">
+                    <ul class="nav_items">
+                        <li><a href="{{ url_for('welcome') }}">Accueil</a></li>
+                        <li><a href="{{ url_for('espece') }}">Les animaux</a></li>
+                        <li><a href="{{ url_for('activites') }}">Les activités</a></li>
+                        <li><a id="identification" href="{{ url_for('form_inscription') }}">S'identifier</a></li>
+                    </ul>
+                    
+                </nav>
+            </div>
+        </div>
+        <div class="fond animal"></div>
+        <div class="filtre_trans"></div>
+
+        <section class="hero-animal-video">
+            <video class="video-animal-background" autoplay loop muted poster="/static/animaux/{{ espece.nome|lower }}.jpg">
+                <source src="/static/animaux/{{ espece.nome|lower }}.mp4" type="video/mp4">
+                Votre navigateur ne supporte pas la balise vidéo.
+            </video>
+            
+            <div class="video-overlay"></div> 
+            <div class="en_tete_contenu animal-info-hero">
+                <div class="hero-content-wrapper">
+                    <div class="title-and-key-facts-block">
+                        <h1 class="titre_zoo">{{ espece.nom }}</h1>
+                        <div class="details-espece-cles">  
+                            <!--info de l'animal-->
+                            <div class="detail-item-espece"><i class="fas fa-utensils detail-icon"></i> Régime : {{ espece.regime_alimentaire|default('Non spécifié') }}</div>
+                            <div class="detail-item-espece"><i class="fas fa-baby detail-icon"></i> Portées / Petits : {{ espece.nb_portees|default('?') }} / {{ espece.nb_petits|default('?') }}</div>
+                            <div class="detail-item-espece"><i class="fas fa-heartbeat detail-icon"></i> 
+                                                            Espérance de vie : 
+                                                            {% if espece.esperance_vie %}
+                                                            <!--Pour mettre en année au lieu de days-->
+                                                                {{ (espece.esperance_vie.days / 365.25)|round|int }} ans
+                                                            {% else %}
+                                                                Inconnue
+                                                            {% endif %}
+                                                        </div>
+                            
+                            <!--le set c'est pour declarer une nouvelle variable-->
+                            {% set menace_niveau = espece.menace|int %}
+                            {% set statut_menace = 'Préoccupation Mineure' %}
+                            <!--du coup on verifie en fonction du niveau de la menace-->
+                            {% if menace_niveau >= 7 %}
+                                {% set statut_menace = 'En Danger Critique' %}
+                            {% elif menace_niveau >= 5 %}
+                                {% set statut_menace = 'Vulnérable' %}
+                            {% elif menace_niveau >= 3 %}
+                                {% set statut_menace = 'Quasi Menacé' %}
+                            {% endif %}
+                            <!-- espece.menace|default(0)  = pour mettre la valeur par defaut 0 si c null ou pas defini-->
+                            <div class="detail-item-espece"><i class="fas fa-shield-alt detail-icon"></i> Menace : <span class="statut-uicn niveau-{{ espece.menace|default(0) }}">{{ statut_menace }} ({{ espece.menace }}/10)</span></div> 
+                        </div>
+                        <p >
+                            <!--ne pas enlever = c'est pour garder l'espace entre le texte et l'image-->
+                        </p>
+                        
+                    </div>
+                    <div class="descriptive-box-on-video">
+                        <h2>Découverte</h2>
+                        <img class="animal-image-on-box" src="/static/animaux/{{ espece.nome|lower }}.jpg" alt="{{ espece.nomE }}" onerror="this.src='/static/default-animal.jpg'">
+                        <p class="box-description">
+                             Ces animaux se distinguent par un régime {{ espece.regime_alimentaire|default('non spécifié') }}. Au ZooParc, nous veillons à ce que leur environnement soit parfaitement adapté à leurs besoins, notamment pour la reproduction ({{ espece.nb_portees|default('?') }} portées par an, en moyenne {{ espece.nb_petits|default('?') }} petits).
+                        </p>
+                        <a href="#section-individus" class="read-more-link"><i class="fas fa-list"></i> Voir les individus au parc</a>
+                        
+                    </div>
+                    </div>
+                </div>
+            </section>
+
+        <div class="content-section">
+            <div class="section_decouverte">
+                <h2 id="section-individus" class="titre-section"><i class="fas fa-paw"></i> Les individus de l'espèce {{ espece.nome }} présents au parc</h2>
+                
+                {% if animaux %}
+                    <div class="animaux-liste-grille">
+                        {% for animal in animaux %}
+                        <div class="pensionnaire-carte">
+                            <div class="pensionnaire-header">
+                                <h3>{{ animal.idnom }}</h3> 
+                                <span class="badge-sexe {{ animal.sexe|lower|default('n') }}">
+                                    <!--juste pour mettre male pour M et femelle pour F-->
+                                    {% if animal.sexe == 'M' %}
+                                        <i class="fas fa-mars"></i> Mâle
+                                    {% elif animal.sexe == 'F' %}
+                                        <i class="fas fa-venus"></i> Femelle
+                                    {% else %}
+                                        <i class="fas fa-genderless"></i> Sexe Non Spécifié
+                                    {% endif %}
+                                </span>
+                            </div>
+
+                            <div class="pensionnaire-details">
+                                <div class="detail-item"><i class="fas fa-calendar-alt detail-icon"></i> Arrivé le : {{ animal.date_arrivee.strftime('%d/%m/%Y') if animal.date_arrivee else 'Inconnu' }} ({{ animal.motif_arrivee|default('?') }})</div>
+                                {% if animal.signe_distinctif %}
+                                    <div class="detail-item"><i class="fas fa-fingerprint detail-icon"></i> Signe distinctif : {{ animal.signe_distinctif }}</div>
+                                {% endif %}
+                                {% if animal.date_depart %}
+                                    <div class="detail-item detail-depart"><i class="fas fa-calendar-times detail-icon"></i> Départ le : {{ animal.date_depart.strftime('%d/%m/%Y') }}</div>
+                                    <div class="detail-item detail-depart"><i class="fas fa-plane-departure detail-icon"></i> Motif de départ : {{ animal.motif_depart|default('Non spécifié') }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="no-animaux">
+                        <i class="fas fa-exclamation-triangle"></i> Aucun individu de cette espèce n'est actuellement répertorié au ZooParc.
+                    </p>
+                {% endif %}
+            </div> 
+        </div>
+        <footer>
+        <div class="footer">
+            <img src="{{ url_for('static', filename = 'logo.png') }}" alt="Logo">
+            <p>
+                ZooParc de Paris
+                <br>
+                Rue Mademoiselle
+                <br>
+                75013 Paris
+                <br>
+                <br>
+                Ouvert toute l’année
+                <br>
+                7J/7 à partir de 9h00 à 18h00
+                <br>
+                Y compris les jours fériés
+            </p>
+
+        </div>
+    </footer>
+    </body>
+
+</html>

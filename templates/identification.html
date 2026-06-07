@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr"> 
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ZooParc de Paris</title>
+        <link rel="stylesheet" href="/static/style.css">
+        <link rel="stylesheet" href="/static/identification_style.css">
+        <link rel="icon" type="image/png" href="static/logo.png">
+        <script src="/static/script.js" defer></script>
+    </head>
+    <body>
+        <div class="header_main">
+            <div class="nav_container">
+                <img class="logo" src="{{ url_for('static', filename = 'logo.png') }}" alt="Logo ZOO">
+                <button class="burger_menu" aria-label="Ouvrir le menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav class="navigation_header">
+                    <ul class="nav_items">
+                        <li><a href="accueil">Accueil</a></li>
+                        <li><a href="animaux">Les animaux</a></li>
+                        <li><a href="activites">Les activités</a></li>
+                        <li><a id="identification" href="identification">S'identifier</a></li>
+                    </ul>
+                    
+                </nav>
+            </div>
+        </div>
+    <div class="fond-container">
+        <div class="fond"></div>
+        <div class="filtre_trans"></div>
+    </div>
+
+
+    <div class="login-container">
+        <div class="login-form-section">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+                {% endwith %}
+            <h2>Connexion</h2>
+            <p>Connectez-vous à votre espace personnel</p>
+
+            <form id="loginForm" action="/employe" method="POST">
+                <div class="form-group">
+                    <label for="identifiant">Identifiant</label>
+                    <input 
+                        type="text" 
+                        id="identifiant" 
+                        name="identifiant" 
+                        placeholder="Votre identifiant"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="mot_de_passe">Mot de passe</label>
+                    <input 
+                        type="password" 
+                        id="mot_de_passe" 
+                        name="mot_de_passe" 
+                        placeholder="••••••••"
+                        required
+                    >
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" name="remember">
+                        <span>Se souvenir de moi</span>
+                    </label>
+                    <a href="mot_de_passe_oublie" class="forgot-password">Mot de passe oublié ?</a>
+                </div>
+
+                <button type="submit" class="btn-login">Se connecter</button>
+            </form>
+
+            <div class="divider">OU</div>
+            <!-- quand l'utilisateur clique ça va vers l'inscription donc réation d'un compte-->
+            <button type="button" class="btn-signup" onclick="window.location.href='/inscription'">
+                Créer un compte
+            </button>
+        </div>
+     
+   
+</body>
+</html>

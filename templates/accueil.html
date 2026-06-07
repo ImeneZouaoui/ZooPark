@@ -1,0 +1,55 @@
+{% extends "index.html" %}
+            
+{% block content %}
+        <div class="en_tete_animation">
+            <video class="video" autoplay muted loop >
+                <source src="{{ url_for('static', filename = 'animation.mp4') }}" type="video/mp4">
+            </video>
+            <button type="button" class="play_pause"></button>
+            <button type="button" class="volume_control"></button>
+            <div class="en_tete_contenu">
+                <h1 class="titre_zoo">
+                    Bienvenue au
+                    <br>
+                    ZooParc de Paris
+                </h1>
+            </div>
+        </div>
+
+    <div class="section_decouverte">
+        <img id="singe" src="{{ url_for('static', filename = 'singe.png') }}" alt="singe pendant">
+        <h2 class="titre">Prêts pour une aventure au cœur de la vie sauvage ? </h2>
+        <p>
+            Partez à la rencontre de plus de 28 espèces venues des quatre coins du monde entier au ZooParc de Paris.  
+            <br>
+            Venez vivre une expérience unique, pleine de découvertes et d'émotions, au plus près de la nature.  
+            Une sortie idéale pour petits et grands !
+            <br>
+             Ne manquez pas cette occasion d’explorer la richesse et la diversité de notre parc animalier.
+        </p>
+        <img id="paresseux" src="{{ url_for('static', filename = 'paresseux.png') }}" alt="paresseux">
+    </div>
+
+    <div class="section_secteurs">
+        <h2>
+            Faites connaissance avec les animaux du ZooParc. 
+        </h2>
+        <img  id="animaux" src="{{ url_for('static', filename = 'animals.png') }}" alt="Animaux de la terre ! ">
+        <a class="animaux" href="animaux"> Je découvre les animaux </a>
+    </div>
+
+    <div class="section_activites">
+        <h2>
+            Envie d'assister à nos activités ? 
+        </h2>
+        <div class="carte_activites">
+            <img  id="activites" src="{{ url_for('static', filename = 'activite.jpg') }}" alt="Activites ">
+            <br>
+            <a class="activites" href="activites"> Je découvre les activités </a>
+        </div>
+    </div>
+    
+{% endblock%} 
+
+
+

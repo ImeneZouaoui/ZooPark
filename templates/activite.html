@@ -1,0 +1,84 @@
+{% extends "index.html" %}
+            
+{% block content %}
+        <div class="fond_activites">
+            <img class="img_fond" src="{{ url_for('static', filename = 'fond_activites.jpg') }}" alt="Enfants faisant une activite">
+        </div>
+        <div class="filtre_trans"></div>
+        
+
+        {% if activite == 'enrichissement' %}
+            <div class="activite2">
+                <div class="hero-image-circle">
+                    <img class="img_fond" src="{{ url_for('static', filename = 'enrichissement.jpg') }}" alt="enrichissement">
+                </div>
+                <div class="en_tete_contenu">
+                    <h1 class="titre_zoo">Enrichissement</h1>
+                </div>
+                <div class="presentation_activites">
+                    <div class="presentation_texte_activites">
+                        <h2>Dans la peau d'un soigneur animalier </h2>
+                        <p>
+                            L'enrichissement propose aux animaux des jeux, objets ou dispositifs pensés pour stimuler leur curiosité et leurs capacités naturelles.
+                            Les visiteurs assistent à des scènes originales où les animaux explorent, recherchent de la nourriture ou résolvent de petits puzzles. 
+                            Cette activité met en valeur l'importance de la stimulation mentale pour leur bien-être au quotidien.
+                        </p>
+                        <br>
+                        <p>
+                            Une surprise spéciale vous attend : chaque jour, les soigneurs sélectionnent un petit groupe de visiteurs pour les accompagner dans certaines activités sans danger.
+                        </p>
+                    </div>
+                    
+                </div>
+            </div>
+        {% elif activite == 'nourrissage' %}
+            <div class="activite2">
+                <div class="hero-image-circle">
+                    <img class="img_fond" src="{{ url_for('static', filename = 'nourissage.jpg') }}" alt="nourissage">
+                </div>
+                <div class="en_tete_contenu">
+                    <h1 class="titre_zoo">Nourissage</h1>
+                </div>
+                <div class="presentation_activites">
+                    <div class="presentation_texte_activites">
+                        <h2>Dans la peau d'un soigneur animalier </h2>
+                        <p>
+                            Le nourrissage permet aux visiteurs d'observer les animaux au plus près pendant leur repas,
+                            tout en découvrant leur régime alimentaire et leurs besoins spécifiques. 
+                            Les soigneurs commentent la distribution de la nourriture et répondent aux questions du public. 
+                            C'est un moment privilégié pour comprendre le rôle de l'alimentation dans le bien-être des animaux
+                        </p>
+                        <br>
+                        <p>
+                            Une surprise spéciale vous attend : chaque jour, les soigneurs sélectionnent un petit groupe de visiteurs pour les accompagner dans certaines activités sans danger.
+                        </p>
+                    </div>
+                    
+                </div>
+            </div>
+        {% elif activite == 'sortie_enclos' %}
+            <div class="activite2">
+                <div class="hero-image-circle">
+                    <img class="img_fond" src="{{ url_for('static', filename = 'sortie_enclos.jpg') }}" alt="Sortie en enclos ">
+                </div>
+                <div class="en_tete_contenu">
+                    <h1 class="titre_zoo">Sortie de l'enclos</h1>
+                </div>
+                <div class="presentation_activites">
+                    <div class="presentation_texte_activites">
+                        <h2>Dans la peau d'un soigneur animalier </h2>
+                        <p>
+                            La sortie de l'enclos offre aux animaux un temps d'exploration et de liberté dans leur espace extérieur. 
+                            Les visiteurs peuvent observer leurs déplacements, leurs interactions et leurs comportements naturels. 
+                            Les soigneurs expliquent la façon dont l’enclos est aménagé pour répondre à leurs besoins physiques et sociaux.
+                        </p> 
+                        <br> 
+                        <p>
+                            Une surprise spéciale vous attend : chaque jour, les soigneurs sélectionnent un petit groupe de visiteurs pour les accompagner dans certaines activités sans danger.
+                        </p>     
+                    </div>
+                    
+                </div>
+            </div>
+        {% endif %}
+{% endblock%} 

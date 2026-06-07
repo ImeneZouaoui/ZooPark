@@ -1,0 +1,96 @@
+{% extends "index.html" %}
+            
+{% block content %} 
+
+        <div class="fond_activites">
+            <img class="img_fond" src="{{ url_for('static', filename = 'fond_activites.jpg') }}" alt="Enfants faisant une activite">
+        </div>
+        <div class="filtre_trans"></div>
+        <div class="hero">
+            <div class="hero-image-circle">
+                <img class="img_fond" src="{{ url_for('static', filename = 'nourrissage_giraffes.jpg') }}" alt="nourissage giraffes">
+            </div>
+            <div class="en_tete_contenu">
+                <h1 class="titre_zoo">Nos activités découvertes</h1>
+                <p class="hero-description">
+                    Mieux qu’une simple visite, découvrez les coulisses du ZooParc de Beauval et approchez nos animaux !
+                </p>
+            </div>
+        </div>
+        <div class="presentation_activites">
+            <div id="presentation_texte_activites">
+                <h2>Découvre le ZooParc</h2>
+                <p>Plongez dans une expérience unique en découvrant les coulisses du ZooParc de Beauval. Vous verrez le zoo et ses animaux d’une manière totalement différente. 
+                
+                Accompagné par nos médiateurs, vous pourrez participer à leur quotidien : les nourrir, nettoyer leurs espaces, créer des enrichissements… et vivre un moment vraiment spécial.</p>
+            
+            </div>
+            <ul class="liste_activites">
+                <li class="affichage_activite">
+                    
+                    <a href="/activites/nourrissage"><img id="nourissage" src="{{ url_for('static', filename = 'nourissage.jpg') }}" alt="Activite nourrissage"></a>
+                    <p>Nourrissage</p>
+                </li>
+                <li class="affichage_activite">
+                    
+                    <a href="/activites/sortie_enclos"><img id="sortie_enclos" src="{{ url_for('static', filename = 'sortie_enclos.jpg') }}" alt="Activite sortie"></a>
+                    <p>Sortie de l'enclos</p>
+                </li>
+                <li class="affichage_activite">
+                    <a href="/activites/enrichissement"><img  id="enrichissement" src="/static/enrichissement.jpg" alt="Activite enrichissement"></a>
+                    <p>Enrichissement</p> 
+                </li>
+            </ul>
+
+            <div class="barre_recherche">
+                <h2>
+                    Vous souhaitez planifier votre visite à l'avance ? 
+                </h2>
+                <p>
+                    Renseignez les champs ci-dessous et nous vous proposerons l'ensemble des activités disponibles correspondant à vos horaires.
+                </p>
+                <form action="/activites" method="get" class="formulaire_visite">
+                    <div class="champ_formulaire">
+                        <label for="date_visite">Jour de visite</label>
+                        <input type="date" id="date_visite" name="date_visite"  min="{{ current_date }}" required>
+                        
+                    </div>
+
+                    <div class="champ_formulaire">
+                        <label for="heure_debut">Heure d'arrivée</label>
+                        <input type="time" id="heure_debut" name="heure_debut" min="09:00" max="18:00" required>
+                    </div>
+
+                    <div class="champ_formulaire">
+                        <label for="heure_fin">Heure de départ</label>
+                        <input type="time" id="heure_fin" name="heure_fin" min="09:00" max="18:00" required>
+                    </div>
+
+                    <button class="envoyer" type="submit">Voir les activités disponibles</button>
+                </form>
+                {%if activites %}
+                    <table class="table_activites">
+                    <thead>
+                        <tr>
+                            <th>Activité</th>
+                            <th>Espèces</th>
+                            <th>Heure de début</th>
+                            <th>Heure de fin</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for a in activites %}
+                            <tr>
+                                <td>{{ a[0] }}</td>
+                                <td>{{ a[1] }}</td>
+                                <td>{{ a[2] }}</td>
+                                <td>{{ a[3] }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                    </table>
+                {% endif %}
+
+            </div>
+
+{% endblock%} 

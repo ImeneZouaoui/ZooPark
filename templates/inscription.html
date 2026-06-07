@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Inscription - ZooParc</title>
+    <link rel="stylesheet" href="/static/identification_style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-form-section">
+            <h2>Créer vos identifiants</h2>
+            <p>Veuillez confirmer votre identité</p>
+
+            <form action="/creer_id" method="POST">
+                <!-- Vérification identité -->
+                <div class="form-group">
+                    <label for="numSS">Numéro de Sécurité Sociale</label>
+                    <input 
+                        type="text" 
+                        id="numSS" 
+                        name="numSS" 
+                        placeholder="185057800001245"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="nom">Nom</label>
+                    <input 
+                        type="text" 
+                        id="nom" 
+                        name="nom" 
+                        placeholder="Dupont"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="prenom">Prénom</label>
+                    <input 
+                        type="text" 
+                        id="prenom" 
+                        name="prenom" 
+                        placeholder="Jean"
+                        required
+                    >
+                </div>
+
+                <!-- Création identifiants -->
+                <div class="divider">Choisissez vos identifiants</div>
+
+                <div class="form-group">
+                    <label for="identifiant">Identifiant de connexion</label>
+                    <input 
+                        type="text" 
+                        id="identifiant" 
+                        name="identifiant" 
+                        placeholder="jean.dupont"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="mot_de_passe">Mot de passe</label>
+                    <input 
+                        type="password" 
+                        id="mot_de_passe" 
+                        name="mot_de_passe" 
+                        placeholder="••••••••"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="mot_de_passe_confirmer">Confirmer le mot de passe</label>
+                    <input 
+                        type="password" 
+                        id="mot_de_passe_confirmer" 
+                        name="mot_de_passe_confirmer" 
+                        placeholder="••••••••"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-login">Créer mes identifiants</button>
+            </form>
+
+            <div class="divider"></div>
+            <p>Déjà inscrit ? <a href="/identification">Se connecter</a></p>
+        </div>
+    </div>
+</body>
+</html>

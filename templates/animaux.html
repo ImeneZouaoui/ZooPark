@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Les Animaux - ZooParc</title>
+        <link rel="stylesheet" href="/static/animauxcss.css">
+        <link rel="icon" type="image/png" href="static/logo.png">
+        <script src="{{ url_for('static', filename = 'script.js') }}" defer></script>
+        <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=_OfmZPaE5hSUs_9j_9VjJhhR_xS2htz7NUxAFQICPB_uJLHcC5wPgvXB_MPshl5giBZKRiq3W6YCXbMWfjB8vrTwRC1JWfAUamNvET1pamsKGU9t53_RjyvDnDbrncA5u0J5jwxSe1n0dUIPqbIHc1atbG544vM8FrQk5sdFv82TC-eUzcYCBnzCH72LOxjQjQTTllz-ygt57Q86lc7xGg" charset="UTF-8"></script><script src="/static/script.js" defer></script>
+    </head>
+    <body>
+        <div class="header_main">
+            <div class="nav_container">
+                <img class="logo" src="{{ url_for('static', filename = 'logo.png') }}" alt="Logo ZOO">
+                <button class="burger_menu" aria-label="Ouvrir le menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav class="navigation_header">
+                    <ul class="nav_items">
+                        <li><a href="accueil">Accueil</a></li>
+                        <li><a href="{{ url_for('espece') }}">Les animaux</a></li>
+                        <li><a href="activites">Les activités</a></li>
+                        <li><a id="identification" href="identification">S'identifier</a></li>
+                    </ul>
+                    
+                </nav>
+            </div>
+        </div>
+        <div class="fond animal"></div>
+        <div class="filtre_trans"></div>
+        
+        
+        <section class="hero">
+            <div class="hero-image-circle">
+                <img src="/static/lemurien.jpg" alt="Lémurien">
+            </div>
+            <div class="en_tete_contenu">
+                <h1 class="titre_zoo">Les animaux - ZooParc</h1>
+                <p class="hero-description">
+                    <br>Venez rencontrer les incroyables animaux de Beauval ! 
+                    <br>Du plus petit des amphibiens au plus grand des mammifères terrestres,
+                    l'éléphant, admirez la diversité du monde animal.
+                </p>
+            </div>
+        </section>
+
+        <div class="content-section">
+            <div class="section_decouverte">
+                <h2 class="titre">Envie de partir en voyage et découvrir la faune sauvage ?</h2>
+                <p>
+                    Plus de 28 espèces différentes venant des quatre coins du monde
+                    vous attendent au ZooParc de Paris.
+                    <br><br>
+                    Une visite enrichissante pour toute la famille et une expérience inoubliable au cœur de la nature. 
+                    Alors n'attendez plus et venez profiter de la diversité de notre parc !
+                </p>
+
+            
+                <div class="animaux-grille">
+                    {% for e in espece %}
+                    <div class="animal-carte">
+                        <div class="animal-image">
+                            <img src="/static/animaux/{{ e.nome|lower }}.jpg" alt="{{ e.nome }}" onerror="this.src='/static/default-animal.jpg'">
+                        </div>
+                        
+                        <div class="animal-info">
+                            <h3><a href="/animaux/{{ e.idespece }}" style="color: inherit; text-decoration: none;">{{ e.nome }}</a></h3>
+                            <p class="espece">{{ e.espece }}</p>
+                            
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+        </div>
+        <footer>
+        <div class="footer">
+            <img src="{{ url_for('static', filename = 'logo.png') }}" alt="Logo">
+            <p>
+                ZooParc de Paris
+                <br>
+                Rue Mademoiselle
+                <br> 
+                75013 Paris
+                <br>
+                <br>
+                Ouvert toute l’année
+                <br>
+                7J/7 à partir de 9h00 à 18h00
+                <br>
+                Y compris les jours fériés
+            </p>
+
+        </div>
+    </footer>
+    </body>
+</html>

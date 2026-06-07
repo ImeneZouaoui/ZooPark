@@ -1,0 +1,42 @@
+<!DOCTYPE html> 
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Nouveau mot de passe - ZooParc</title>
+    <link rel="stylesheet" href="/static/identification_style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-form-section"> 
+            <h2> Identité vérifiée</h2>
+            <p>Choisissez votre nouveau mot de passe</p>
+
+            <form action="/changer_mot_de_passe" method="POST">
+                <div class="form-group">
+                    <label for="nouveau_mot_de_passe">Nouveau mot de passe</label>
+                    <input 
+                        type="password" 
+                        id="nouveau_mot_de_passe" 
+                        name="nouveau_mot_de_passe" 
+                        placeholder="••••••••"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmer_mot_de_passe">Confirmer le mot de passe</label>
+                    <input 
+                        type="password" 
+                        id="confirmer_mot_de_passe" 
+                        name="confirmer_mot_de_passe" 
+                        placeholder="••••••••"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-login">Changer mon mot de passe</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

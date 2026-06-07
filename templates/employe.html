@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>ZooParc de Paris</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style1.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer ></script>
+</head>
+</head>
+<body>
+    <header class="header">
+        <div class="titre_page">
+            <h1>Espace employé</h1>
+        </div>
+        <button class="burger_menu" aria-label="Ouvrir le menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav class="sidebar">
+            <ul> 
+                <li><a href="#" data-target="profil">Mon profil</a></li>
+                <li><a href="#" data-target="edt">Mon emploi du temps</a></li>
+                {% if fiche_employe.est_gestionnaire %}
+                    <li><a href="#" data-target="stock">Stock</a></li>
+                    <li><a href="#" data-target="gest_employes">Gestion des employés</a></li>
+                    <li><a href="#" data-target="statistiques">Statistiques</a></li> 
+                {% elif fiche_employe.nome %}
+                    <li><a href="#" data-target="especes_gerees">Espèces gérées</a></li> 
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="profil" class="profil section-active" >
+            <div class="presentation_profil">
+                <h2>Mon profil :</h2>
+                <p><strong>Nom :</strong> {{ fiche_employe.nom }}</p>
+                <p><strong>Prénom :</strong> {{ fiche_employe.prenom }}</p>
+                <p><strong>Adresse :</strong> {{ fiche_employe.adresse }}</p>
+                <p><strong>Date de naissance :</strong> {{ fiche_employe.datenaissance }}</p>
+                <p><strong>N° Sécurité sociale :</strong> {{ fiche_employe.numss }}</p>
+                <p><strong> Secteurs :</strong></p>
+                {% if secteurs %}
+                    <ul>
+                        {% for s in secteurs %}
+                        <li>{{ s.noms}}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>Vous n'êtes affecté à aucun secteur.</p>
+                {% endif %}
+                <div class="profil-actions">
+                    <a class="btn-logout" href="{{ url_for('logout') }}">Se déconnecter</a>
+                </div>
+            </div>
+            
+        </section>
+
+        <section id="edt" class="edt" style="display:none;">
+            <h2>Mon emploi du temps :</h2>
+            {% if edt_employe %}
+                    <table class="table_activites">
+                        <thead>
+                            <tr>
+                                <th>Jour</th>
+                                <th>Activité</th>
+                                <th>Espèce(s)</th>
+                                <th>Heure de début</th>
+                                <th>Heure de fin</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for a in edt_employe %}
+                                <tr>
+                                    <td>{{ a.jour }}</td>
+                                    <td>{{ a.idactivite }}</td>
+                                    <td>{{ a.nome}}</td> 
+                                    <td>{{ a.heure_debut }}</td>
+                                    <td>{{ a.heure_fin }}</td>
+                                      
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+            {% else %}
+                <p>Vous n'êtes affecté à aucune activité pour le moment.</p>
+            {% endif %}
+        </section>
+
+        <section id="especes_gerees" class="especes_gerees" style="display:none;">
+            <h2>Espèces gérées</h2>
+
+            {% if fiches_especes %}
+                <div class="liste_especes">
+                    {% for e in fiches_especes %}
+                        {% set nom_espece = e.nome %}
+                        <div class="carte_espece">
+                            <h3>{{ nom_espece }}</h3>
+
+                            <p><strong>Régime alimentaire :</strong> {{ e.regime_alimentaire }}</p>
+                            <p><strong>Nombre de portées par an :</strong> {{ e.nb_portees }}</p>
+                            <p><strong>Nombre de petits par portée :</strong> {{ e.nb_petits }}</p>
+                            <p><strong>Niveau de menace :</strong> {{ e.menace }}</p>
+                            <p><strong>Secteur :</strong> {{ e.noms }}</p>
+
+                            <div class="actions_espece">
+                                <button type="button"
+                                        class="btn-edt-espece"
+                                        data-target="edt-{{ loop.index }}">
+                                    Afficher l'emploi du temps
+                                </button>
+                                <button type="button" class="btn-animaux-espece"
+                                        data-target="animaux-{{ loop.index }}">
+                                        Afficher les animaux</button>
+                                <button type="button" class="btn-gerer-activites"
+                                    data-target="bloc-activites-{{ loop.index }}" >
+                                    Gérer les activités</button>
+                            </div>
+
+                            <!-- bloc emploi du temps caché au départ -->
+                            <div id="edt-{{ loop.index }}" class="bloc-edt-espece" style="display:none;">
+                                {% set edt = edt_especes.get(nom_espece) %}
+                                {% if edt %}
+                                    <table class="table_activites">
+                                        <thead>
+                                            <tr>
+                                                <th>Jour</th>
+                                                <th>Activité</th>
+                                                <th>Heure de début</th>
+                                                <th>Heure de fin</th>
+                                                <th>Public</th>
+                                                <th>Employés affectés</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for a in edt %}
+                                                <tr>
+                                                    <td>{{ a.jour }}</td>
+                                                    <td>{{ a.idactivite }}</td>
+                                                    <td>{{ a.heure_debut }}</td>
+                                                    <td>{{ a.heure_fin }}</td>
+                                                    <td>{{ 'Oui' if a.est_public else 'Non' }}</td>
+                                                    <td>{{ a.employes }}</td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                {% else %}
+                                    <p>Aucune activité pour cette espèce.</p>
+                                {% endif %}
+                            </div>
+                            <!-- bloc fiches animaux caché -->
+                            <div id="animaux-{{ loop.index }}" class="bloc-animaux-espece" style="display:none;">
+                                {% set animaux = fiches_animaux.get(nom_espece) %}
+                                {% if animaux %}
+                                    <table class="table_activites">
+                                        <thead>
+                                            <tr>
+                                                <th>Nom</th>
+                                                <th>Sexe</th>
+                                                <th>Signe distinctif</th>
+                                                <th>Date d'arrivée</th>
+                                                <th>Motif d'arrivée</th>
+                                                <th>Date de depart </th>
+                                                <th>Motif de départ</th> 
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for a in animaux %}
+                                                <tr>
+                                                    <td>{{ a.idnom }}</td>
+                                                    <td>{{ a.sexe }}</td>
+                                                    <td>{{ a.signe_distinctif }}</td>
+                                                    <td>{{ a.date_arrivee }}</td>
+                                                    <td>{{ a.motif_arrivee }}</td>
+                                                    <td>{{ a.date_depart }}</td>
+                                                    <td>{{ a.motif_depart }}</td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                {% else %}
+                                    <p>Aucun animal enregistré pour cette espèce.</p> 
+                                {% endif %}
+                                <div class="modifier">
+                                    <button type="button" class="btn-edit-animal"> Modifier </button>
+                                </div>   
+                                <div class="form-update-animal" style="display:none;">
+                                    <h4>Mettre à jour une fiche animal</h4>
+                                    <form method="post" action="/maj_animal">
+                                        <div class="form-ligne">
+                                            <label for="idnom">Nom de l'animal :</label>
+                                            <select name="idnom">
+                                                {% for a in animaux  %}
+                                                    <option value="{{ a.idnom }}">{{a.idnom}}</option>
+                                                {% endfor %}
+                                            </select>   
+                                        </div>
+
+                                        <div class="form-ligne">
+                                            <label for="signe_distinctif">Signe distinctif :</label>
+                                            <input type="text" name="signe_distinctif" id="signe_distinctif">
+                                        </div>
+
+                                        <div class="form-ligne">
+                                            <label for="date_depart">Date de départ :</label>
+                                            <input type="date" name="date_depart" id="date_depart">
+                                        </div>
+
+                                        <div class="form-ligne">
+                                            <label for="motif_depart">Motif de départ :</label>
+                                            <input type="text" name="motif_depart" id="motif_depart">
+                                        </div>
+
+                                        <div class="form-actions">
+                                            <button type="submit" class="btn-save-animal">Enregistrer</button>
+                                        </div>
+                                    </form>
+                                </div>                         
+                            </div>
+
+                            <!-- bloc gérer activites caché au départ -->
+                            <div id="bloc-activites-{{ loop.index }}" class="bloc-activites-espece" style="display:none;">
+                                <h4>Créer / supprimer une activité pour {{ nom_espece }}</h4>
+                                <!-- Création / modification d'activité + association à l'espèce -->
+                                <form method="post" action="/maj_activites">
+                                    <input type="hidden" name="nomE" value="{{ nom_espece }}">
+                                    <div class="form-ligne">
+                                        <label >Choisir activité :</label>
+                                        <select name="activite">
+                                            {% for a in activites  %}
+                                                <option value="{{ a.idactivite }}">{{a.idactivite}}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+
+                                    <div class="form-ligne">
+                                        <label>Jour :</label>
+                                        <select name="jour">
+                                            {% for j in semaine %}
+                                                <option value="{{j}}">{{j}}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+
+                                    <div class="form-ligne">
+                                        <label>Type d'action :</label>
+                                        <select name="action">
+                                            {% for a in actions %}
+                                                <option value="{{a}}">{{a}}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+
+                                    <div class="form-actions">
+                                        <button type="submit" name="save" value="save" class="btn-save-activite">
+                                            Enregistrer
+                                        </button>
+                                    </div>
+                                </form>
+                                <h4>Affectation des employes aux activites</h4>
+                                <form method="post" action="/maj_employes">
+                                    <input type="hidden" name="nomE" value="{{ nom_espece }}">
+                                    <div class="form-ligne">
+                                        <label >Choisir activité :</label>
+                                        <select name="activite">
+                                            {% for a in activites  %}
+                                                <option value="{{ a.idactivite }}">{{a.idactivite}}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                    <div class="form-ligne">
+                                        <label>Choisir employe:</label>
+                                        {% set employes_espece = liste_employes.get(nom_espece, []) %}
+                                        <select name="employe">
+                                            {% for p in employes_espece %}
+                                                <option value="{{p.numss}}">{{p.nomcomplet}}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+
+                                    <div class="form-ligne">
+                                        <label>Type d'action :</label>
+                                        <select name="action">
+                                            {% for a in actions %}
+                                                <option value="{{a}}">{{a}}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+
+                                    <div class="form-actions">
+                                        <button type="submit" name="save" value="save" class="btn-save-activite">
+                                            Enregistrer
+                                        </button>
+                                    </div>
+                                </form>
+
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </section>
+
+        <section id="stock" class="stock" style="display:none;">
+            <h2> Gestion des stocks</h2>
+            
+            <div class="carte_gestion">
+                <h3>Vérifier les stocks</h3>
+                <form method="get" action="{{ url_for('connexion') }}">
+                    <div class="form-ligne">
+                        <label for="jours">Nombre de jours à vérifier :</label>
+                        <input type="number" name="jours" id="jours" value="7" min="1" max="30">
+                    </div>
+                    <button type="submit" class="btn-primary">Vérifier</button>
+                </form>
+            </div>
+            <div class="container-stocks">
+            <div class="info-stocks">
+                <p>Stocks disponibles pour les <strong>{{ jours }} prochains jours</strong></p>
+            </div>
+
+            <h2>État des stocks actuels</h2>
+            <div class="stocks-grid">
+                {% if stocks %}
+                    {% for stock in stocks %}
+                        <div class="stock-card">
+                            <h3>{{ stock.noma }}</h3>
+                            <p class="quantite">Quantité disponible : {{ stock.quantite_disponible }} kg</p>
+
+                            {# besoin_total est déjà calculé pour "jours" jours dans la requête #}
+                            {% set besoin_total = besoins.get(stock.noma, 0) %}
+
+                            <p>Besoin estimé pour {{ jours }} jours : {{ besoin_total }} kg</p>
+
+                            {% if stock.quantite_disponible < besoin_total %}
+                            <div class="alerte alerte-danger">Stock insuffisant !</div>
+                            {% elif stock.quantite_disponible < besoin_total * 1.5 %}
+                            <div class="alerte alerte-warning">Stock à surveiller</div>
+                            {% else %}
+                            <div class="alerte alerte-success">Stock suffisant</div>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                {% else %}
+                    <p>Aucun stock disponible</p>
+                {% endif %}
+            </div>
+        </div>
+        </section>
+
+        <section id="gest_employes" class="gest_employes" style="display:none;">
+            <h2>Gestion des employés</h2>
+
+            <div class="carte_gestion">
+                <h3>Modifier la fiche d'un employé</h3>
+
+                <form method="post" action="{{ url_for('connexion') }}">
+                    <input type="hidden" name="form_type" value="fiche_employe">
+                    <div class="form-ligne"> 
+                        <label>Employé :</label>
+                        <select name="numSS" required>
+                            <option value="">-- Choisir un employé --</option>
+                            {% for e in liste_employe_selectionne %}
+                                <option value="{{ e.numss }}">
+                                    {{ e.nomcomplet }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">Voir la fiche</button>
+                </form>
+
+                {% if fiche_employe_selectionne %}
+                    <div class="presentation_profil">
+                        <p><strong>Nom :</strong> {{ fiche_employe_selectionne.nom }}</p>
+                        <p><strong>Prénom :</strong> {{ fiche_employe_selectionne.prenom }}</p>
+                        <p><strong>Adresse :</strong> {{ fiche_employe_selectionne.adresse }}</p>
+                        <p><strong>Date de naissance :</strong> {{ fiche_employe_selectionne.datenaissance }}</p>
+                        <p><strong>Secteurs :</strong> {{ fiche_employe_selectionne.secteurs }}</p>
+                    </div> 
+                {% endif %}
+                <div class="modifier">
+                    <button type="button" class="btn-edit-edit"> Modifier la fiche </button>
+                </div>   
+                <div class="form-update-fiche" style="display:none;">
+                    <form method="post" action="/maj_fiche">
+                        <input type="hidden" name="numSS" value="{{ fiche_employe_selectionne.numss}}">
+                        <div class="form-ligne">
+                            <label>Nom:</label>
+                            <input type="text" name="nom" id="nom">
+                        </div>
+
+                        <div class="form-ligne">
+                            <label >Prenom :</label>
+                            <input type="text" name="prenom" id="prenom">
+                        </div>
+
+                        <div class="form-ligne">
+                            <label> Adresse :</label>
+                            <input type="text" name="adresse" id="adresse">
+                        </div>
+                        <div class="form-ligne">
+                            <label> Date de naissance :</label>
+                            <input type="date" name="datenaissance" id="datenaissance">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-save-fiche">Enregistrer</button>
+                        </div>
+                    </form>
+                </div>          
+                
+            </div>
+
+            <div id="bloc-responsables-especes" class="bloc-gestion" >
+                <div class="carte_gestion">
+                    <h3>Responsables des espèces</h3>
+
+                    <table class="table_responsables">
+                        <thead>
+                            <tr>
+                                <th>Espèce</th>
+                                <th>Responsable</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for r in liste_responsables %}
+                            <tr>
+                                <td>{{ r.nome }}</td>
+                                <td>
+                                    {{ r.nomcomplet}} 
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="carte_gestion">
+                    <h3>Modifier le responsable d'une espèce</h3>
+                    <form method="post" action="{{ url_for('maj_responsable') }}">
+                        <input type="hidden" name="action" value="modifier_responsable">
+
+                        <div class="form-ligne">
+                            <label>Espèce :</label>
+                            <select name="nomE" required>
+                                <option value="">-- Choisir une espèce --</option>
+                                {% for e in liste_responsables %}
+                                    <option value="{{ e.nome }}">{{ e.nome }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="form-ligne">
+                            <label>Nouvel employé responsable :</label>
+                            <select name="numSS" required>
+                                <option value="">-- Choisir un employé --</option>
+                                {% for e in liste_employe_selectionne %}
+                                    <option value="{{ e.numss }}">
+                                        {{ e.nomcomplet }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Modifier le responsable</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="statistiques" class="statistiques" style="display: none;">
+
+            <!-- 1. Coût engendré par animal -->
+            <div class="stat-section">
+                <h2>Coût engendré par animal</h2>
+
+                <div class="onglets">
+                    <button class="onglet-btn active" data-target="couts-jour">Par jour</button>
+                    <button class="onglet-btn" data-target="couts-semaine">Par semaine</button>
+                </div>
+
+                <!-- 1.a Coût par jour : cout_total_animal_jour -->
+                <div id="couts-jour" class="onglet-content active">
+                    <table class="table_activites">
+                        <thead>
+                            <tr>
+                                <th>Nom animal</th>
+                                <th>Id espèce</th>
+                                <th>Nb employés</th>
+                                <th>Nb activités</th>
+                                <th>Coût nourriture (g/jour)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if couts_jour %}
+                                {% for cout in couts_jour %}
+                                    <tr>
+                                        <td>{{ cout.idnom }}</td>
+                                        <td>{{ cout.idespece }}</td>
+                                        <td>{{ cout.nb_employes }}</td>
+                                        <td>{{ cout.nb_activites }}</td>
+                                        <td>{{ cout.cout_nourriture_jour }}</td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="5">Aucune donnée disponible</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 1.b Coût par semaine : cout_total_animal_semaine -->
+                <div id="couts-semaine" class="onglet-content">
+                    <table class="table_activites">
+                        <thead>
+                            <tr>
+                                <th>Nom animal</th>
+                                <th>Id espèce</th>
+                                <th>Nb employés</th>
+                                <th>Nb activités / semaine</th>
+                                <th>Coût nourriture (g/semaine)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if couts_semaine %}
+                                {% for cout in couts_semaine %}
+                                    <tr>
+                                        <td>{{ cout.idnom }}</td>
+                                        <td>{{ cout.idespece }}</td>
+                                        <td>{{ cout.nb_employes }}</td>
+                                        <td>{{ cout.nb_activites_semaine }}</td>
+                                        <td>{{ cout.cout_nourriture_semaine }}</td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="5">Aucune donnée disponible</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 2. Activités des employés -->
+            <div class="stat-section">
+                <h2>Activités des employés</h2>
+
+                <div class="onglets">
+                    <button class="onglet-btn active" data-target="emp-jour">Par jour</button>
+                    <button class="onglet-btn" data-target="emp-semaine">Par semaine</button>
+                    <button class="onglet-btn" data-target="emp-mois">Par mois</button>
+                    <button class="onglet-btn" data-target="emp-total">Total</button>
+                </div>
+
+                <!-- 2.a Max / min par jour -->
+                <div id="emp-jour" class="onglet-content active">
+                    <h3>Employés avec le PLUS d'activités par jour</h3>
+                    <table class="table_activites">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Prénom</th>
+                                <th>Jour</th>
+                                <th>Nb activités</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if employes_max_jour %}
+                                {% for employe in employes_max_jour %}
+                                    <tr>
+                                        <td>{{ employe.nom }}</td>
+                                        <td>{{ employe.prenom }}</td>
+                                        <td>{{ employe.jour }}</td>
+                                        <td>{{ employe.nb_activites }}</td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="4">Aucune donnée disponible</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+
+                    <h3>Employés avec le MOINS d'activités par jour</h3>
+                    <table class="table_activites">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Prénom</th>
+                                <th>Jour</th>
+                                <th>Nb activités</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if employes_min_jour %}
+                                {% for employe in employes_min_jour %}
+                                    <tr>
+                                        <td>{{ employe.nom }}</td>
+                                        <td>{{ employe.prenom }}</td>
+                                        <td>{{ employe.jour }}</td>
+                                        <td>{{ employe.nb_activites }}</td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="4">Aucune donnée disponible</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 2.b Max / min par semaine -->
+                <div id="emp-semaine" class="onglet-content">
+                    <h3>Employés avec le PLUS d'activités par semaine</h3>
+                    <table class="table_activites">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Prénom</th>
+                                <th>Nb activités</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if employes_max_semaine %}
+                                {% for employe in employes_max_semaine %}
+                                    <tr>
+                                        <td>{{ employe.nom }}</td>
+                                        <td>{{ employe.prenom }}</td>
+                                        <td>{{ employe.nb_activites }}</td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="3">Aucune donnée disponible</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+
+                    <h3>Employés avec le MOINS d'activités par semaine</h3>
+                    <table class="table_activites">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Prénom</th>
+                                <th>Nb activités</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if employes_min_semaine %}
+                                {% for employe in employes_min_semaine %}
+                                    <tr>
+                                        <td>{{ employe.nom }}</td>
+                                        <td>{{ employe.prenom }}</td>
+                                        <td>{{ employe.nb_activites }}</td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="3">Aucune donnée disponible</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 2.c Max / min par mois -->
+                <div id="emp-mois" class="onglet-content">
+                    <h3>Employés avec le PLUS d'activités par mois</h3>
+                    <table class="table_activites">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Prénom</th>
+                                <th>Nb activités</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if employes_max_mois %}
+                                {% for employe in employes_max_mois %}
+                                    <tr>
+                                        <td>{{ employe.nom }}</td>
+                                        <td>{{ employe.prenom }}</td>
+                                        <td>{{ employe.nb_activites }}</td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="3">Aucune donnée disponible</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+
+                    <h3>Employés avec le MOINS d'activités par mois</h3>
+                    <table class="table_activites">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Prénom</th>
+                                <th>Nb activités</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if employes_min_mois %}
+                                {% for employe in employes_min_mois %}
+                                    <tr>
+                                        <td>{{ employe.nom }}</td>
+                                        <td>{{ employe.prenom }}</td>
+                                        <td>{{ employe.nb_activites }}</td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="3">Aucune donnée disponible</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 2.d Total max / min -->
+                <div id="emp-total" class="onglet-content">
+                    <h3>Employés avec le PLUS d'activités (total)</h3>
+                    <table class="table_activites">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Prénom</th>
+                                <th>Nb activités</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if employes_max_total %}
+                                {% for employe in employes_max_total %}
+                                    <tr>
+                                        <td>{{ employe.nom }}</td>
+                                        <td>{{ employe.prenom }}</td>
+                                        <td>{{ employe.total_activites }}</td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="3">Aucune donnée disponible</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+
+                    <h3>Employés avec le MOINS d'activités (total)</h3>
+                    <table class="table_activites">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Prénom</th>
+                                <th>Nb activités</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if employes_min_total %}
+                                {% for employe in employes_min_total %}
+                                    <tr>
+                                        <td>{{ employe.nom }}</td>
+                                        <td>{{ employe.prenom }}</td>
+                                        <td>{{ employe.total_activites }}</td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="3">Aucune donnée disponible</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3. Activités les plus récurrentes -->
+            <section class="stat-section">
+                <h2>Activités les plus récurrentes</h2>
+
+                <div class="onglets">
+                    <button class="onglet-btn active" data-target="act-espece">Par espèce</button>
+                    <button class="onglet-btn" data-target="act-jour">Par jour</button>
+                    <button class="onglet-btn" data-target="act-semaine">Par semaine</button>
+                    <button class="onglet-btn" data-target="act-employe">Par employé</button>
+                </div>
+
+                <div id="act-espece" class="onglet-content active">
+                    <table class="table_activites">
+                        <thead>
+                            <tr>
+                                <th>Espèce</th>
+                                <th>Activité</th>
+                                <th>Fréquence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if activites_especes %}
+                                {% for espece in activites_especes %}
+                                    <tr>
+                                        <td>{{ espece.nome }}</td>
+                                        <td>{{ espece.idactivite }}</td>
+                                        <td>{{ espece.frequence }}</td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="3">Aucune donnée disponible</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="act-jour" class="onglet-content">
+                    <table class="table_activites">
+                        <thead>
+                            <tr>
+                                <th>Jour</th>
+                                <th>Activité</th>
+                                <th>Nb espèces</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if activites_jours %}
+                                {% for activite in activites_jours %}
+                                    <tr>
+                                        <td>{{ activite.jour }}</td>
+                                        <td>{{ activite.idactivite }}</td>
+                                        <td>{{ activite.nb_especes }}</td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="3">Aucune donnée disponible</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="act-semaine" class="onglet-content">
+                    <table class="table_activites">
+                        <thead>
+                            <tr>
+                                <th>Activité</th>
+                                <th>Fréquence semaine</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if activites_semaine %}
+                                {% for activite in activites_semaine %}
+                                    <tr>
+                                        <td>{{ activite.idactivite }}</td>
+                                        <td>{{ activite.frequence_semaine }}</td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="2">Aucune donnée disponible</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="act-employe" class="onglet-content">
+                    <table class="table_activites">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Prénom</th>
+                                <th>Activité</th>
+                                <th>Fréquence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if activites_employes %}
+                                {% for act in activites_employes %}
+                                    <tr>
+                                        <td>{{ act.nom }}</td>
+                                        <td>{{ act.prenom }}</td>
+                                        <td>{{ act.idactivite }}</td>
+                                        <td>{{ act.frequence }}</td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="4">Aucune donnée</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 4. Aliments nécessaires -->
+            <section class="stat-section">
+                <h2>Aliments nécessaires dans le stock</h2>
+
+                <div class="onglets">
+                    <button class="onglet-btn active" data-target="alim-jour">Par jour</button>
+                    <button class="onglet-btn" data-target="alim-semaine">Par semaine</button>
+                    <button class="onglet-btn" data-target="alim-mois">Par mois</button>
+                </div>
+
+                <div id="alim-jour" class="onglet-content active">
+                    <table class="table_activites">
+                        <thead>
+                            <tr>
+                                <th>Aliment</th>
+                                <th>Quantité nécessaire</th>
+                                <th>Stock disponible</th>
+                                <th>Manque</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if aliments_jour %}
+                                {% for aliment in aliments_jour %}
+                                    <tr>
+                                        <td>{{ aliment.noma }}</td>
+                                        <td>{{ aliment.quantite_jour }}</td>
+                                        <td>{{ aliment.quantite_disponible }}</td>
+                                        <td>
+                                            {% if aliment.manque > 0 %}
+                                                <span>{{ aliment.manque }}</span>
+                                            {% else %}
+                                                <span>OK</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="4">Aucune donnée disponible</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="alim-semaine" class="onglet-content">
+                    <table class="table_activites">
+                        <thead>
+                            <tr>
+                                <th>Aliment</th>
+                                <th>Quantité nécessaire</th>
+                                <th>Stock disponible</th>
+                                <th>Manque</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if aliments_semaine %}
+                                {% for aliment in aliments_semaine %}
+                                    <tr>
+                                        <td>{{ aliment.noma }}</td>
+                                        <td>{{ aliment.quantite_semaine }}</td>
+                                        <td>{{ aliment.quantite_disponible }}</td>
+                                        <td>
+                                            {% if aliment.manque_semaine > 0 %}
+                                                <span>{{ aliment.manque_semaine }}</span>
+                                            {% else %}
+                                                <span>OK</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="4">Aucune donnée disponible</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="alim-mois" class="onglet-content">
+                    <table class="table_activites">
+                        <thead>
+                            <tr>
+                                <th>Aliment</th>
+                                <th>Quantité nécessaire</th>
+                                <th>Stock disponible</th>
+                                <th>Manque</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if aliments_mois %}
+                                {% for aliment in aliments_mois %}
+                                    <tr>
+                                        <td>{{ aliment.noma }}</td>
+                                        <td>{{ aliment.quantite_mois }}</td>
+                                        <td>{{ aliment.quantite_disponible }}</td>
+                                        <td>
+                                            {% if aliment.manque_mois > 0 %}
+                                                <span>{{ aliment.manque_mois }}</span>
+                                            {% else %}
+                                                <span>OK</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="4">Aucune donnée disponible</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </section>
+
+
+        
+
+
+    </main>
+</body>
+</html>
